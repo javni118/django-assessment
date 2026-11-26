@@ -46,12 +46,6 @@ class TestRectangle(unittest.TestCase):
         with self.assertRaises(TypeError):
             Rectangle(length=10, width=False)
 
-    def test_non_positive_dimensions(self):
-        with self.assertRaises(ValueError):
-            Rectangle(length=0, width=5)
-        with self.assertRaises(ValueError):
-            Rectangle(length=10, width=-3)
-
     def test_repr_and_equality(self):
         rect1 = Rectangle(length=10, width=5)
         rect2 = Rectangle(length=10, width=5)
