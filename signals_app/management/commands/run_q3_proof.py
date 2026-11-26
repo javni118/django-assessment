@@ -32,7 +32,7 @@ class Command(BaseCommand):
         if parent_count == 0 and child_count == 0:
             self.stdout.write(self.style.SUCCESS(
                 "Result: Child receipt created by the signal receiver was rolled back along with the parent order.\n"
-                "This confirms that Django signals execute in the same database transaction by default."
+                "This confirms that signal operations participate in the caller's active database transaction."
             ))
         else:
             self.stdout.write(self.style.ERROR("Records remained in DB despite rollback."))

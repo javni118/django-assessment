@@ -94,9 +94,11 @@ Both print statements report identical thread identifiers and thread names (e.g.
 
 ### Question 3: By default, do Django signals run in the same database transaction as the caller?
 
-**Answer:** Yes, by default signals execute within the same database transaction as the caller.
+**Answer:** Yes, by default signals run in the same database transaction as the caller.
 
-When a model is saved inside a `transaction.atomic()` block, the `post_save` signal triggers before the transaction commits. If an exception occurs in the caller and the transaction rolls back, all database operations performed inside the signal receiver are rolled back as well.
+Django signals execute synchronously within the caller's execution flow. When the caller is inside a `transaction.atomic()` block, database operations performed by the signal receiver using the same database connection participate in that transaction. If the transaction rolls back, those operations are rolled back too.
+
+*(Note: Signals do not manage transactions independently; rather, because they run synchronously on the caller's thread and share the active database connection, any receiver operations naturally inherit the caller's open transaction block unless explicitly handled otherwise, e.g., via `transaction.on_commit()`.)*
 
 **Proof in code:**
 In `signals_app/signals.py`, the signal receiver creates a child receipt whenever a parent order is created:
